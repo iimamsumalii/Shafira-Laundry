@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shafira Laundry Blitar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fffafb;
+            color: #2d3748;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        .tab-active {
+            border-bottom: 3px solid #e14d9f;
+            color: #e14d9f;
+            font-weight: 700;
+        }
+        .tab-inactive {
+            border-bottom: 3px solid transparent;
+            color: #718096;
+        }
+        .bg-shafira-pink { background-color: #f187b4; }
+        .text-shafira-pink { color: #f187b4; }
+        .bg-shafira-purple { background-color: #8c3b96; }
+        .text-shafira-purple { color: #8c3b96; }
+        .border-shafira-pink { border-color: #f187b4; }
+        
+        .animate-fade-in {
+            animation: fadeIn 0.4s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo-container {
+            width: 180px;
+            height: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Chosen Palette: Shafira Branding (Pink #f187b4, Purple #8c3b96, Light Pink Background #fffafb) -->
+    <!-- Application Structure Plan: Desain difokuskan pada identitas visual baru. Hero section menampilkan logo asli yang diunggah pengguna sebagai pusat identitas. Navigasi tetap sticky untuk akses cepat. Struktur layanan menggunakan Tab Interaktif untuk memisahkan Kiloan (dengan opsi Express 4.5 jam yang detail), Satuan (Boneka, Jas, Stroller, Sepatu, Helm), dan Paket Member. Visualisasi data di bagian bawah memberikan perbandingan harga yang jelas untuk memudahkan pengambilan keputusan pelanggan. -->
+    <!-- Visualization & Content Choices: 1. Logo: Menampilkan gambar image_69c4da.png sebagai brand utama. 2. Price Table: Mengintegrasikan harga baru (Lipat 4.5k, Setrika 6.5k, Express 4.5 Jam). 3. Grid Satuan: Menambahkan Spa Helm, Stroller 60k, dan range harga Jas/Boneka. 4. Charts: Bar chart untuk perbandingan harga kiloan harian vs express agar transparansi harga terjaga. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-sm shadow-md z-50 border-b border-pink-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center gap-3">
+                    <img src="image_69c4da.png" alt="Logo Shafira Laundry" class="h-14 w-auto object-contain" onerror="this.src='https://via.placeholder.com/150x50?text=Shafira+Laundry'">
+                </div>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#keunggulan" class="text-slate-600 hover:text-shafira-pink font-medium transition">Keunggulan</a>
+                    <a href="#layanan" class="text-slate-600 hover:text-shafira-pink font-medium transition">Harga Layanan</a>
+                    <a href="#wawasan" class="text-slate-600 hover:text-shafira-pink font-medium transition">Wawasan</a>
+                    <a href="#lokasi" class="text-slate-600 hover:text-shafira-pink font-medium transition">Hubungi Kami</a>
+                </div>
+                <button id="mobileMenuBtn" class="md:hidden text-shafira-purple text-2xl">☰</button>
+            </div>
+        </div>
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t border-pink-50 px-4 py-4 space-y-3 shadow-xl">
+            <a href="#keunggulan" class="block text-slate-700 font-medium">Keunggulan</a>
+            <a href="#layanan" class="block text-slate-700 font-medium">Harga Layanan</a>
+            <a href="#wawasan" class="block text-slate-700 font-medium">Wawasan</a>
+            <a href="#lokasi" class="block text-slate-700 font-medium">Hubungi Kami</a>
+        </div>
+    </nav>
+
+    <header class="pt-32 pb-20 bg-gradient-to-b from-pink-50 to-white overflow-hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col items-center text-center">
+            <div class="mb-8 animate-fade-in">
+                <img src="image_69c4da.png" alt="Shafira Laundry Blitar" class="w-64 md:w-80 h-auto drop-shadow-xl" onerror="this.style.display='none'">
+            </div>
+            <h1 class="text-3xl md:text-5xl font-bold text-shafira-purple mb-4">
+                <span id="dynamicGreeting">Halo!</span> Solusi Cuci Professional Blitar
+            </h1>
+            <p class="text-lg text-slate-600 max-w-2xl mb-10 leading-relaxed">
+                Menghadirkan layanan pencucian berkualitas tinggi dengan harga terjangkau. Dari pakaian harian hingga perlengkapan bayi dan helm, kami rawat dengan sepenuh hati.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="https://wa.me/6285784608143" target="_blank" class="bg-shafira-purple hover:bg-opacity-90 text-white font-bold py-4 px-8 rounded-full shadow-lg transition transform hover:-translate-y-1 flex items-center gap-2">
+                    <span>💬</span> Pesan Antar Jemput
+                </a>
+                <a href="#layanan" class="bg-white text-shafira-pink border-2 border-shafira-pink hover:bg-pink-50 font-bold py-4 px-8 rounded-full transition shadow-sm">
+                    Lihat Price List
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="keunggulan" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-shafira-purple mb-2">Mengapa Memilih Shafira?</h2>
+                <div class="h-1 w-20 bg-shafira-pink mx-auto rounded-full"></div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="p-6 bg-pink-50 rounded-2xl border border-pink-100 text-center">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="font-bold text-slate-800 mb-2">Super Express</h3>
+                    <p class="text-sm text-slate-600">Butuh cepat? Opsi 4.5 jam langsung jadi untuk kebutuhan mendadak Anda.</p>
+                </div>
+                <div class="p-6 bg-pink-50 rounded-2xl border border-pink-100 text-center">
+                    <div class="text-4xl mb-4">🏠</div>
+                    <h3 class="font-bold text-slate-800 mb-2">2 Lokasi Strategis</h3>
+                    <p class="text-sm text-slate-600">Tersedia di Jl. Dr. Sutomo dan Jl. Imam Bonjol untuk menjangkau Anda lebih dekat.</p>
+                </div>
+                <div class="p-6 bg-pink-50 rounded-2xl border border-pink-100 text-center">
+                    <div class="text-4xl mb-4">🛡️</div>
+                    <h3 class="font-bold text-slate-800 mb-2">Higienis & Aman</h3>
+                    <p class="text-sm text-slate-600">Satu mesin per pelanggan. Pakaian Anda aman dari kontaminasi dan tidak tertukar.</p>
+                </div>
+                <div class="p-6 bg-pink-50 rounded-2xl border border-pink-100 text-center">
+                    <div class="text-4xl mb-4">🛵</div>
+                    <h3 class="font-bold text-slate-800 mb-2">Free Ongkir</h3>
+                    <p class="text-sm text-slate-600">Layanan antar-jemput tanpa biaya tambahan untuk seluruh wilayah Kota Blitar.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="layanan" class="py-16 bg-slate-50">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <h2 class="text-3xl font-bold text-shafira-purple mb-4">Daftar Harga Terbaru</h2>
+                <p class="text-slate-600">Harga kompetitif dengan hasil maksimal. Klik tab untuk detail layanan lainnya.</p>
+            </div>
+
+            <div class="flex border-b border-slate-200 mb-8 overflow-x-auto">
+                <button class="tab-btn tab-active px-6 py-4 whitespace-nowrap focus:outline-none flex items-center gap-2" data-target="tab-kiloan">👔 Kiloan</button>
+                <button class="tab-btn tab-inactive px-6 py-4 whitespace-nowrap focus:outline-none flex items-center gap-2" data-target="tab-satuan">🧸 Satuan & Spesial</button>
+                <button class="tab-btn tab-inactive px-6 py-4 whitespace-nowrap focus:outline-none flex items-center gap-2" data-target="tab-paket">💎 Paket Member</button>
+            </div>
+
+            <div id="tab-kiloan" class="tab-content block animate-fade-in">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-2xl shadow-sm border-l-4 border-shafira-pink">
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center justify-between">
+                            Layanan Reguler (2 Hari)
+                            <span class="text-xs bg-slate-100 px-2 py-1 rounded">Hemat</span>
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600">Cuci Kering Lipat</span>
+                                <span class="font-bold text-shafira-purple">Rp 4.500 <small class="/kg">/kg</small></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600">Cuci Kering Setrika</span>
+                                <span class="font-bold text-shafira-purple">Rp 6.500 <small class="/kg">/kg</small></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600">Setrika Saja</span>
+                                <span class="font-bold text-shafira-purple">Rp 4.000 <small class="/kg">/kg</small></span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-md border-l-4 border-amber-400 relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-amber-400 text-white text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-tighter">Tercepat</div>
+                        <h3 class="font-bold text-slate-800 mb-4 flex items-center justify-between">
+                            Layanan Express (4.5 Jam)
+                        </h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600">Cuci Kering Lipat</span>
+                                <span class="font-bold text-amber-600">Rp 9.000 <small class="/kg">/kg</small></span>
+                            </div>
+                            <div class="flex justify-between items-center">
+                                <span class="text-slate-600">Cuci Kering Setrika</span>
+                                <span class="font-bold text-amber-600">Rp 12.000 <small class="/kg">/kg</small></span>
+                            </div>
+                            <div class="mt-4 p-2 bg-amber-50 rounded border border-amber-100 text-[11px] text-amber-700 italic">
+                                *Selesai dalam waktu kurang dari 5 jam sejak barang diterima.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-satuan" class="tab-content hidden animate-fade-in">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="bg-white p-4 rounded-xl border border-pink-100 shadow-sm text-center">
+                        <div class="text-3xl mb-2">👶</div>
+                        <h4 class="font-bold text-slate-700 text-sm">Stroller Bayi</h4>
+                        <p class="text-shafira-pink font-bold">Rp 60.000</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-pink-100 shadow-sm text-center">
+                        <div class="text-3xl mb-2">🧥</div>
+                        <h4 class="font-bold text-slate-700 text-sm">Jas / Blazer</h4>
+                        <p class="text-shafira-pink font-bold">Rp 25k - 35k</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-pink-100 shadow-sm text-center">
+                        <div class="text-3xl mb-2">🪖</div>
+                        <h4 class="font-bold text-slate-700 text-sm">Spa Helm</h4>
+                        <p class="text-shafira-pink font-bold">Rp 25k - 30k</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-pink-100 shadow-sm text-center">
+                        <div class="text-3xl mb-2">🧸</div>
+                        <h4 class="font-bold text-slate-700 text-sm">Boneka</h4>
+                        <p class="text-shafira-pink font-bold">S/D Rp 50.000</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-pink-100 shadow-sm text-center">
+                        <div class="text-3xl mb-2">👟</div>
+                        <h4 class="font-bold text-slate-700 text-sm">Sepatu</h4>
+                        <p class="text-shafira-pink font-bold">Rp 20k - 30k</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-pink-100 shadow-sm text-center">
+                        <div class="text-3xl mb-2">🪟</div>
+                        <h4 class="font-bold text-slate-700 text-sm">Gorden</h4>
+                        <p class="text-shafira-pink font-bold">Rp 5k - 10k/m²</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-xl border border-pink-100 shadow-sm text-center">
+                        <div class="text-3xl mb-2">🛏️</div>
+                        <h4 class="font-bold text-slate-700 text-sm">Bedcover</h4>
+                        <p class="text-shafira-pink font-bold">Rp 15k - 25k</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-paket" class="tab-content hidden animate-fade-in">
+                <div class="bg-gradient-to-br from-shafira-purple to-purple-800 rounded-3xl p-8 text-white shadow-xl relative overflow-hidden">
+                    <div class="absolute -right-10 -bottom-10 opacity-20 text-[10rem]">🧺</div>
+                    <h3 class="text-2xl font-bold mb-2">Member Deposit Hemat</h3>
+                    <p class="text-purple-100 mb-8 max-w-sm">Dapatkan harga jauh lebih murah dan prioritas antar-jemput dengan sistem deposit.</p>
+                    <div class="flex flex-col md:flex-row gap-6 items-center">
+                        <div class="bg-white/10 backdrop-blur-md border border-white/20 p-6 rounded-2xl text-center min-w-[200px]">
+                            <span class="text-xs uppercase tracking-widest block mb-1 opacity-80">Deposit Awal</span>
+                            <span class="text-4xl font-bold">Rp 100rb</span>
+                        </div>
+                        <ul class="space-y-3 text-sm">
+                            <li class="flex items-center gap-2">✨ Gratis cuci harian s/d 15kg</li>
+                            <li class="flex items-center gap-2">✨ Gratis Antar Jemput Prioritas</li>
+                            <li class="flex items-center gap-2">✨ Bonus Wangi Parfum Premium</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="wawasan" class="py-16 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-shafira-purple mb-4">Grafik Perbandingan Layanan</h2>
+                <p class="text-slate-600">Visualisasi harga membantu Anda memilih paket yang paling efisien sesuai kebutuhan.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                <div class="bg-pink-50/50 p-6 rounded-3xl border border-pink-100">
+                    <h3 class="text-lg font-bold text-slate-700 mb-6 text-center">Harga Kiloan: Reguler vs Express</h3>
+                    <div class="chart-container">
+                        <canvas id="priceComparisonChart"></canvas>
+                    </div>
+                </div>
+                <div class="bg-pink-50/50 p-6 rounded-3xl border border-pink-100">
+                    <h3 class="text-lg font-bold text-slate-700 mb-6 text-center">Layanan Satuan Terpopuler</h3>
+                    <div class="chart-container flex items-center justify-center">
+                        <canvas id="popularUnitChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="lokasi" class="bg-slate-900 text-slate-300 py-16">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                <div>
+                    <img src="image_69c4da.png" alt="Shafira Laundry" class="h-16 mb-6 brightness-0 invert opacity-80" onerror="this.style.display='none'">
+                    <p class="text-slate-400 mb-6">Kami melayani dengan standar kebersihan tertinggi menggunakan teknologi setrika uap dan air filtrasi bersih di Blitar.</p>
+                    <div class="flex items-center gap-3">
+                        <span class="p-2 bg-shafira-purple rounded-lg text-white">📞</span>
+                        <a href="https://wa.me/6285784608143" class="text-xl font-bold text-white hover:text-shafira-pink transition">0857-8460-8143</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 flex items-center gap-2">
+                        <span class="text-shafira-pink">📍</span> Lokasi Cabang
+                    </h4>
+                    <div class="space-y-6">
+                        <div>
+                            <strong class="text-white block">Cabang 1 (Sutomo)</strong>
+                            <p class="text-sm">Jl. Dr. Sutomo No. 101, Sananwetan, Kota Blitar</p>
+                        </div>
+                        <div>
+                            <strong class="text-white block">Cabang 2 (Bonjol)</strong>
+                            <p class="text-sm">Jl. Imam Bonjol No. 54b, Sananwetan, Kota Blitar</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-6 flex items-center gap-2">
+                        <span class="text-shafira-pink">🕒</span> Jam Buka
+                    </h4>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <span>Senin - Sabtu</span>
+                            <span class="text-white">07:00 - 20:00</span>
+                        </div>
+                        <div class="flex justify-between items-center border-b border-slate-800 pb-2">
+                            <span>Minggu</span>
+                            <span class="text-shafira-pink">08:00 - 17:00</span>
+                        </div>
+                    </div>
+                    <div class="mt-6 p-4 bg-slate-800 rounded-xl flex items-center gap-3 border border-slate-700">
+                        <span class="text-2xl">🛵</span>
+                        <span class="text-xs">Siap antar-jemput <strong>GRATIS</strong> wilayah Kota Blitar. Hubungi kami sekarang!</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mt-16 pt-8 border-t border-slate-800 text-center text-xs text-slate-500">
+                &copy; <span id="year"></span> Shafira Laundry Blitar. Branding & Logo by Shafira Laundry.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        const hour = new Date().getHours();
+        let greeting = 'Halo!';
+        if (hour >= 5 && hour < 11) greeting = 'Selamat Pagi!';
+        else if (hour >= 11 && hour < 15) greeting = 'Selamat Siang!';
+        else if (hour >= 15 && hour < 18) greeting = 'Selamat Sore!';
+        else greeting = 'Selamat Malam!';
+        document.getElementById('dynamicGreeting').textContent = greeting;
+
+        const mobileBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const target = btn.getAttribute('data-target');
+                tabBtns.forEach(b => b.classList.replace('tab-active', 'tab-inactive'));
+                btn.classList.replace('tab-inactive', 'tab-active');
+                tabContents.forEach(c => c.classList.replace('block', 'hidden'));
+                document.getElementById(target).classList.replace('hidden', 'block');
+            });
+        });
+
+        const ctxPrice = document.getElementById('priceComparisonChart').getContext('2d');
+        new Chart(ctxPrice, {
+            type: 'bar',
+            data: {
+                labels: ['Lipat (Reg)', 'Lipat (Exp)', 'Setrika (Reg)', 'Setrika (Exp)'],
+                datasets: [{
+                    label: 'Harga Per Kg (Rp)',
+                    data: [4500, 9000, 6500, 12000],
+                    backgroundColor: ['#f187b4', '#8c3b96', '#f187b4', '#8c3b96'],
+                    borderRadius: 8,
+                    maxBarThickness: 40
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: {
+                    y: { beginAtZero: true, ticks: { callback: (v) => 'Rp ' + v.toLocaleString() } }
+                }
+            }
+        });
+
+        const ctxUnit = document.getElementById('popularUnitChart').getContext('2d');
+        new Chart(ctxUnit, {
+            type: 'doughnut',
+            data: {
+                labels: ['Stroller', 'Sepatu/Helm', 'Jas', 'Boneka', 'Lainnya'],
+                datasets: [{
+                    data: [30, 25, 20, 15, 10],
+                    backgroundColor: ['#8c3b96', '#f187b4', '#f6adc6', '#d53f8c', '#edf2f7'],
+                    borderWidth: 0,
+                    hoverOffset: 15
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                cutout: '70%',
+                plugins: {
+                    legend: { position: 'bottom', labels: { padding: 20, usePointStyle: true, font: { size: 12 } } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
